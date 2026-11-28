@@ -1,0 +1,91 @@
+:root {
+  --app-background: #ffffff;
+  --app-surface: #1b2230;
+  --app-accent: #8299e9;
+  --app-text: #f2f5fc;
+  --app-text-muted: #9ba7be;
+
+  --headline-text: #221c75;
+  --main-surface: #34415a;
+  --shadow-color: #0055aa;
+  --shadow-color-text: #8a8a8a;
+}
+
+body {
+  background-color: var(--app-background);
+  color: var(--app-text);
+}
+
+.stat-card {
+  background-color: var(--app-surface);
+  border-radius: 12px;
+  padding: 20px;
+  border: 2px solid var(--shadow-color);
+  box-shadow: 0px 0px 12px 3px var(--shadow-color);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--app-accent);
+  text-shadow: 3px 3px 3px var(--shadow-color-text);
+}
+
+.main-card{
+  background-color: var(--main-surface);
+  color: var(--app-text);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
+}
+
+.chart-card{
+  background-color: var(--main-surface);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
+  flex: 1;
+}
+
+.chart-container {
+  display: flex;
+  gap: 10px;
+}
+
+.checkbox-card {
+  padding: 5px;
+}
+
+.slider-value {
+  color: var(--app-accent);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.chart-area-bar {
+  height: 320px;
+}
+
+.chart-area-doughnut {
+  height: 320px;
+}
+
+h1 {
+  color: var(--main-surface);
+  margin: 20px;
+}
+
+@media (max-width: 768px) {
+    .chart-container {
+        flex-direction: column;
+    }
+
+    .chart-card {
+        width: auto;
+        min-width: 0;
+    }
+
+    .stat-card {
+        width: 50%;
+    }
+}

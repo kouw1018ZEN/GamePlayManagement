@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="GamePlayManagement.css">
+  <title>ゲームプレイ記録アプリ</title>
+</head>
+
+<body>
+  <h1>遊んだゲーム作品を記録しよう！</h1>
+  <div class="main-card">
+    <h3>新規追加</h3>
+    <div class="row">
+      <div class="col-sm-9 col-lg-6">
+        <label class="form-label" for="gameTitle">１．ゲームタイトル</label>
+        <input id="gameTitle" type="text" class="form-control" placeholder="ゲームタイトル"><br>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-3">
+        <label class="form-label" for="playTime">２．プレイ時間（分）</label>
+        <input id="playTime" type="text" class="form-control" placeholder="半角入力してください"><br>
+      </div>
+    </div>
+
+    <div class="col-3">
+      <label class="form-label" for="rating">３．評価（５段階）</label>
+      <output class="slider-value" for="rating" id="ratingValue" aria-hidden="true"></output><br>
+      <input id="rating" type="range" class="form-range" min="1" max="5"><br>
+    </div>
+
+    <div class="form-check form-switch d-flex align-items-center gap-2 ps-0 checkbox-card">
+      <label id="statusValue" class="form-label mb-0" for="status"></label>
+      <input id="status" class="form-check-input ms-0 mt-0" type="checkbox" role="switch"><br>
+    </div>
+
+    <label class="form-label" for="review">５．プレイして一言</label>
+    <input id="review" class="form-control" type="text" placeholder="自由入力"><br>
+
+    <button class="btn btn-primary" id="record">記録</button>
+  </div>
+
+  <div class="main-card">
+    <h3>これまでの記録</h3>
+    <table id="gameTable" class="table table-striped table-hover align-middle table-sm table-dark">
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>プレイ時間（分）</th>
+          <th>評価（５段階）</th>
+          <th>クリア</th>
+          <th>プレイして一言</th>
+          <th>編集</th>
+          <th>削除</th>
+        </tr>
+      </thead>
+      <tbody id="gameList">
+      </tbody>
+    </table>
+  </div>
+
+  <section id="statistics">
+    <div class="main-card">
+      <h3>統計情報</h3>
+      <div class="container">
+        <div class="row">
+          <div class="col-3 stat-card">記録した作品数：<br><span id="gameCount" class="stat-value"></span></div>
+          <div class="col-3 stat-card">総プレイ時間：<br><span id="totalPlayTime" class="stat-value"></span></div>
+          <div class="col-3 stat-card">平均評価：<br><span id="averageRating" class="stat-value"></span></div>
+          <div class="col-3 stat-card">クリア率：<br><span id="clearRate" class="stat-value"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="chart-container">
+    <div class="col-6 chart-card chart-area-bar">
+      <canvas id="playTimeChart"></canvas>
+    </div>
+    <div class="col-6 chart-card chart-area-doughnut chart-container">
+      <canvas id="clearChart"></canvas>
+      <canvas id="ratingChart"></canvas>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="GamePlayManagement.js"></script>
+</body>
+
+</html>
