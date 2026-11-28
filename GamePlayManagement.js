@@ -356,7 +356,7 @@ function displayChart() {
       plugins: {
         title: {
           display: true,
-          text: "作品ごとのプレイ時間",
+          text: "作品ごとのプレイ時間（上位５作品）",
           color: '#f2f5fc',
           font: {
             size: 30,
